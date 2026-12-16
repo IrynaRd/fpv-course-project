@@ -5,21 +5,21 @@ from ..flight_state import FlightState
 from .handler import FlightStateHandler
 
 if TYPE_CHECKING:
-    from ..flight_test_node import FlightTestNode
+    from ..mission_manager_node import MissionManagerNode
 
 class PrearmCheckHandler(FlightStateHandler):
-    def handle(self, node: "FlightTestNode") -> None:
+    def handle(self, node: "MissionManagerNode") -> None:
         if not node.request_in_progress:
             self.call_prearm_check(node)
 
-    def call_prearm_check(self, node: "FlightTestNode") -> None:
+    def call_prearm_check(self, node: "MissionManagerNode") -> None:
         node.request_in_progress = True
         request = Trigger.Request()
         future = node.prearm_client.call_async(request)
         future.add_done_callback(partial(self.prearm_callback, node))
         node.get_logger().info("Running pre-arm check")
 
-    def prearm_callback(self, node: "FlightTestNode", future) -> None:
+    def prearm_callback(self, node: "MissionManagerNode", future) -> None:
         node.request_in_progress = False
         try:
             response = future.result()

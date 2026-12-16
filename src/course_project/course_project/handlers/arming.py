@@ -5,14 +5,14 @@ from ..flight_state import FlightState
 from .handler import FlightStateHandler
 
 if TYPE_CHECKING:
-    from ..flight_test_node import FlightTestNode
+    from ..mission_manager_node import MissionManagerNode
 
 class ArmingHandler(FlightStateHandler):
-    def handle(self, node: "FlightTestNode") -> None:
+    def handle(self, node: "MissionManagerNode") -> None:
         if not node.request_in_progress:
             self.call_arm(node)
 
-    def call_arm(self, node: "FlightTestNode") -> None:
+    def call_arm(self, node: "MissionManagerNode") -> None:
         node.request_in_progress = True
         request = ArmMotors.Request()
         request.arm = True
@@ -20,7 +20,7 @@ class ArmingHandler(FlightStateHandler):
         future.add_done_callback(partial(self.arm_callback, node))
         node.get_logger().info("Requesting motor arming")
 
-    def arm_callback(self, node: "FlightTestNode", future) -> None:
+    def arm_callback(self, node: "MissionManagerNode", future) -> None:
         node.request_in_progress = False
         try:
             response = future.result()

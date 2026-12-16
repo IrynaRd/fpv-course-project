@@ -1,0 +1,7 @@
+planner:
+  ros__parameters:
+    smoothing_mode: "changes_cease"
+
+mission_logger:
+  ros__parameters:
+    experiment_name: "smoothing_changes_cease"

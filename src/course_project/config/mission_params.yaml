@@ -1,0 +1,50 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+mission_manager:
+  ros__parameters:
+    takeoff_altitude: 1.5
+    altitude_tolerance: 0.3
+    hover_duration: 3.0
+    goal_tolerance: 0.20
+    startup_timeout: 60.0
+    takeoff_timeout: 30.0
+    segment_timeout: 90.0
+    no_path_timeout: 15.0
+    mission_timeout: 600.0
+
+planner:
+  ros__parameters:
+    algorithm: "A_star"
+    heuristic_weight: 1.0
+    safety_margin: 0.8
+    occupied_threshold: 65
+    unknown_cost: 3.0
+    replan_margin: 0.4
+    smoothing_mode: "changes_cease"
+
+path_follower:
+  ros__parameters:
+    max_speed: 0.7
+    min_speed: 0.15
+    slowdown_distance: 1.0
+    path_point_tolerance: 0.4
+    control_rate: 10.0
+    cmd_vel_topic: "/ap/v1/cmd_vel"
+    cmd_frame_id: "map"
+    cmd_yaw_offset_deg: 0.0
+
+safety_monitor:
+  ros__parameters:
+    stop_distance: 0.6
+    critical_distance: 0.55
+    front_sector_deg: 60.0
+    scan_timeout: 2.0
+    odom_timeout: 2.0
+    map_timeout: 10.0
+    tf_timeout: 2.0
+
+mission_logger:
+  ros__parameters:
+    output_dir: "~/course_project_logs"
