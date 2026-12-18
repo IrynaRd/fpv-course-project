@@ -48,7 +48,7 @@ def generate_launch_description():
             node("safety_monitor_node", "safety_monitor"),
             node("logger_node", "mission_logger"),
             node(
-                "flight_test",
+                "mission_manager_node",
                 "mission_manager",
                 on_exit=Shutdown(reason="mission finished"),
             ),

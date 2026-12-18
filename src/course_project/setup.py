@@ -31,7 +31,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'flight_test = course_project.main:main',
+            'mission_manager_node = course_project.main:main',
             'planner_node = course_project.planner_node:main',
             'path_follower_node = course_project.path_follower_node:main',
             'safety_monitor_node = course_project.safety_monitor_node:main',
